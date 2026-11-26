@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <queue>
+#include <vector>
 #include "mothership.h"
 #include "seafloor_survey.h"
 
@@ -20,12 +22,33 @@ public:
   SearchResult findShipwreck(); // REQUIRED
 
 private:
+  struct Entry
+  {
+    int signal;
+    int position;
+    int robot;
+    unsigned version;
+  };
+  struct EntryLess
+  {
+    bool operator()(const Entry &a, const Entry &b) const
+    {
+      if(a.signal != b.signal) return a.signal < b.signal;
+      if(a.position != b.position) return a. position > b.position;
+      return a.robot > b.robot;
+    }
+  };
   Mothership &mothership; // REQUIRED
 
   SeafloorSurvey seafloorSurvey; // OPTIONAL
 
-  // int robotsExplored = 0; // EXAMPLE
-  // RobotSelector robotSelector; // EXAMPLE
+  int robotCount;
+  std::vector<int> limit;
+  std::vector<Entry> latest;
+  std::vector<char> alive;
+  std::priority_queue<Entry, std::vector<Entry>, EntryLess> heap;
 
-  // bool isReachable(int robot) const; // EXAMPLE
+  void refresh(int robot, int position);
+  bool topIsValid();
+  void rebuildHeap(int activeRobot);
 };

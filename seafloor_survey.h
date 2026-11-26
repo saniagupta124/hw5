@@ -15,9 +15,12 @@ public:
   int getSignalStrength(Location location) const;
 
   // bool hasDebris() const; // EXAMPLE
+  void setRobotCount(int count);
 
 private:
-  std::vector<Location> debrisLocations; // TOY APPROACH
+  std::vector<std::vector<int>> debrisByRobot;
 
   // int discoveriesRecorded = 0; // EXAMPLE
+  int countInRange(int robot, int lo, int hi) const;
+  int robotCount = 0;
 };
